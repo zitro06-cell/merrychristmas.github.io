@@ -1,0 +1,20 @@
+body{
+	margin: 0;
+	padding: 0;
+}
+.imgcenter{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	height: 100vh;
+}
+
+.imgcenter img{
+	width: 4rem;
+	height: 4rem;
+	
+}
+#yuletideLink{
+	display: none;
+}

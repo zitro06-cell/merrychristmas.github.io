@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #008000, #FF0000);
+            color: #fff;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .bell {
+            width: 60px;
+            height: 60px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid #fff;
+            border-radius: 15px;
+            padding: 20px;
+            width: 800px;
+            height: 335px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .card img {
+            width: 800px;
+            height: 335px;
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 1rem;
+        }
+
+        /* Confetti styles */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            opacity: 0.8;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="../img/bells.png" alt="Christmas Bell" class="bell">
+        <img src="../img/bells.png" alt="Christmas Bell" class="bell">
+    </header>
+
+    <h1>MERRY CHRISTMAS</h1>
+
+    <div class="container">
+        <div class="card">
+            
+            <img src="../img/deo.jpg" alt="Christmas Tree">
+        </div>
+        
+
+    <footer>
+        Wishing you joy, love, and warmth this holiday season!
+    </footer>
+
+    <script>
+        // Generate confetti
+        const colors = ['#FF0000', '#00FF00', '#FFFF00', '#FF00FF', '#00FFFF', '#FFFFFF'];
+        const confettiCount = 100;
+
+        for (let i = 0; i < confettiCount; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            confetti.style.width = confetti.style.height = (Math.random() * 8 + 5) + 'px';
+            confetti.style.opacity = Math.random();
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            document.body.appendChild(confetti);
+        }
+    </script>
+
+</body>
+</html>
